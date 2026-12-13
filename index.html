@@ -1,320 +1,379 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#1f5c2e" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="icon" type="image/png" href="67215_2.png" />
-    <link rel="apple-touch-icon" href="67215_2.png" />
-    <title>OM Amritmool — Final Role-Based Marketplace &amp; Admin Control</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lobster+Two:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
-    <style>
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top, #eae2d0 0%, #dcd1bc 100%);
-            color: #231d16;
-            margin: 0;
-            padding: 0;
-        }
-        .brand-script {
-            font-family: 'Lobster Two', cursive;
-            letter-spacing: 0.4px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-        }
-        .parchment-canvas {
-            background-color: #f6f0e4;
-            background-image:
-                radial-gradient(rgba(139, 108, 66, 0.06) 1px, transparent 0),
-                radial-gradient(rgba(92, 58, 33, 0.04) 1px, transparent 0),
-                linear-gradient(180deg, #f8f3e8 0%, #f3ecdc 50%, #efe6d3 100%);
-            background-size: 22px 22px, 31px 31px, 100% 100%;
-            background-position: 0 0, 11px 14px, 0 0;
-        }
-        .customer-painted-header {
-            background:
-                radial-gradient(circle at 22% 18%, rgba(164, 212, 92, 0.34) 0%, transparent 45%),
-                radial-gradient(circle at 82% 24%, rgba(235, 198, 82, 0.25) 0%, transparent 42%),
-                linear-gradient(180deg, #1b5227 0%, #266933 55%, #377c3e 100%);
-            border-bottom: 3px solid #6b9e43;
-        }
-        .farmer-painted-header {
-            background:
-                radial-gradient(circle at 20% 25%, rgba(212, 152, 74, 0.28) 0%, transparent 46%),
-                radial-gradient(circle at 80% 20%, rgba(132, 168, 72, 0.22) 0%, transparent 42%),
-                linear-gradient(180deg, #52321b 0%, #6d4425 58%, #82532f 100%);
-            border-bottom: 3px solid #966838;
-        }
-        .delivery-painted-header {
-            background:
-                radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.26) 0%, transparent 46%),
-                radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.22) 0%, transparent 42%),
-                linear-gradient(180deg, #1e3a5f 0%, #264d7d 58%, #2f619c 100%);
-            border-bottom: 3px solid #60a5fa;
-        }
-        .admin-painted-header {
-            background:
-                radial-gradient(circle at 20% 25%, rgba(245, 158, 11, 0.3) 0%, transparent 46%),
-                linear-gradient(180deg, #1c150e 0%, #2e2216 58%, #42311f 100%);
-            border-bottom: 3px solid #e0a836;
-        }
-        .textured-earth-card {
-            background:
-                radial-gradient(circle at 85% 20%, rgba(255, 224, 150, 0.14), transparent 50%),
-                linear-gradient(135deg, #5b3a20 0%, #754c2b 52%, #59381e 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.22), 0 3px 8px rgba(45, 26, 12, 0.22);
-        }
-        .textured-ochre-card {
-            background:
-                radial-gradient(circle at 18% 22%, rgba(255, 228, 148, 0.26), transparent 48%),
-                linear-gradient(135deg, #b5651d 0%, #cd7a28 50%, #9c5316 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.32), 0 3px 8px rgba(92, 48, 12, 0.22);
-        }
-        .textured-green-card {
-            background:
-                radial-gradient(circle at 82% 22%, rgba(188, 232, 118, 0.24), transparent 48%),
-                linear-gradient(135deg, #2b6829 0%, #448838 52%, #265c24 100%);
-            box-shadow: inset 0 1px 0 rgba(220, 255, 195, 0.28), 0 3px 8px rgba(24, 58, 22, 0.22);
-        }
-        .app-icon-emblem {
-            box-shadow: 0 0 0 2px #f6c959, 0 0 14px rgba(246, 185, 59, 0.75);
-            background: radial-gradient(circle, #3b2408 0%, #0d0904 100%);
-        }
-        .phone-shell {
-            border-radius: 36px;
-            border: 8px solid #1e1d1b;
-            box-shadow: 0 20px 45px rgba(28, 22, 14, 0.28), 0 0 0 2px #4c463d;
-            overflow: hidden;
-        }
-        @media (max-width: 640px) {
-            .phone-shell {
-                border-radius: 24px;
-                border-width: 5px;
-            }
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        @keyframes pulseAlert {
-            0%, 100% { background-color: #b91c1c; }
-            50% { background-color: #ef4444; }
-        }
-        .sos-flashing {
-            animation: pulseAlert 0.85s infinite;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ओम् अमृतमूल (Om Amritmool) - डिजिटल मंडी</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #F4EFE6;
+      --brown-dark: #5C3A21;
+      --brown-mid: #7B4E2D;
+      --green-dark: #2E7D32;
+      --green-light: #3F9243;
+      --ochre: #C86D1F;
+    }
+
+    body.theme-earthy {
+      --bg-parchment: #F4EFE6;
+      --brown-dark: #5C3A21;
+      --brown-mid: #7B4E2D;
+      --green-dark: #2E7D32;
+      --green-light: #3F9243;
+      --ochre: #C86D1F;
+    }
+
+    body.theme-harvest {
+      --bg-parchment: #FBF2E4;
+      --brown-dark: #6E3B16;
+      --brown-mid: #944F1E;
+      --green-dark: #286A2C;
+      --green-light: #39863D;
+      --ochre: #D96B14;
+    }
+
+    body.theme-forest {
+      --bg-parchment: #ECF5EE;
+      --brown-dark: #234932;
+      --brown-mid: #336345;
+      --green-dark: #1B5E20;
+      --green-light: #2E7D32;
+      --ochre: #B8641B;
+    }
+
+    body.theme-shield {
+      --bg-parchment: #F2EFEA;
+      --brown-dark: #3B281E;
+      --brown-mid: #573B2C;
+      --green-dark: #1F5C2A;
+      --green-light: #2E7D32;
+      --ochre: #B54717;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #E5DCC9;
+      color: #2D1E12;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-logo {
+      font-family: 'Lora', Georgia, serif;
+      letter-spacing: 0.4px;
+    }
+
+    .parchment-bg {
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(rgba(92, 58, 33, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(46, 125, 50, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 252, 246, 0.65) 0%, rgba(235, 224, 204, 0.45) 100%);
+      background-size: 24px 24px, 37px 37px, 100% 100%;
+      background-position: 0 0, 13px 17px, 0 0;
+    }
+
+    .rustic-brown-header {
+      background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 55%, var(--brown-dark) 100%);
+      border-bottom: 3px solid #D4A13B;
+      box-shadow: 0 4px 12px rgba(62, 37, 18, 0.25);
+    }
+
+    .rustic-green-header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-light) 55%, var(--green-dark) 100%);
+      border-bottom: 3px solid #8BC34A;
+      box-shadow: 0 4px 12px rgba(27, 79, 30, 0.22);
+    }
+
+    .card-ochre {
+      background: linear-gradient(135deg, var(--ochre) 0%, #9E4E0F 100%);
+      border: 1.5px solid #F3B768;
+      box-shadow: 0 4px 10px rgba(180, 90, 20, 0.25);
+    }
+
+    .card-lush-green {
+      background: linear-gradient(135deg, var(--green-light) 0%, var(--green-dark) 100%);
+      border: 1.5px solid #8FD193;
+      box-shadow: 0 4px 10px rgba(35, 107, 40, 0.25);
+    }
+
+    .card-wood {
+      background: linear-gradient(135deg, var(--brown-mid) 0%, var(--brown-dark) 100%);
+      border: 1.5px solid #C89B4B;
+      box-shadow: 0 4px 12px rgba(78, 47, 24, 0.22);
+    }
+
+    .rustic-card {
+      background: rgba(255, 252, 247, 0.96);
+      border: 1.5px solid #D8C9B2;
+      box-shadow: 0 3px 10px rgba(92, 58, 33, 0.08);
+    }
+
+    .rural-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .rural-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.8); }
+      70% { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+      100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .sos-pulse {
+      animation: pulseRing 1.6s infinite;
+    }
+
+    @keyframes redEmergencyBeacon {
+      0%, 100% {
+        background-color: #DC2626;
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.95), 0 0 24px rgba(220, 38, 38, 0.9);
+        transform: scale(1);
+      }
+      50% {
+        background-color: #7F1D1D;
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0.15), 0 0 8px rgba(127, 29, 29, 0.5);
+        transform: scale(1.06);
+      }
+    }
+    .red-beacon-blink {
+      animation: redEmergencyBeacon 0.7s infinite;
+    }
+
+    @keyframes alertFlash {
+      0%, 100% { background-color: #B91C1C; border-color: #FDE047; }
+      50% { background-color: #7F1D1D; border-color: #FFFFFF; }
+    }
+    .alert-flash {
+      animation: alertFlash 0.9s infinite;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="theme-earthy min-h-screen flex justify-center items-start sm:py-4">
 
-    <!-- ===================================================================== -->
-    <!-- STEP 1 GATEKEEPER: FIRST SCREEN USER SELECTION -> ID/PASS -> OTP       -->
-    <!-- ===================================================================== -->
-    <div id="gatekeeperScreen" class="fixed inset-0 z-50 overflow-y-auto bg-[#1b140d] text-[#f7f0e2] flex items-center justify-center p-3 sm:p-6">
-        <div class="w-full max-w-[465px] parchment-canvas text-[#231d16] rounded-3xl border-4 border-[#e0a836] shadow-2xl overflow-hidden my-auto">
+  <!-- Main Responsive Application Container -->
+  <div id="appShell" class="w-full max-w-md sm:max-w-lg md:max-w-2xl min-h-screen sm:min-h-[860px] parchment-bg sm:rounded-3xl sm:border-4 sm:border-[#5C3A21] shadow-2xl flex flex-col relative overflow-hidden">
 
-            <!-- Gatekeeper Painted Header -->
-            <div class="customer-painted-header text-white p-5 text-center relative">
-                <div class="w-16 h-16 mx-auto rounded-full app-icon-emblem overflow-hidden mb-2">
-                    <img src="67215_2.png" data-amritmool-icon="67215_2.png" onerror="handleIconFallback(this)" alt="OM AMRITMOOL" class="w-full h-full object-cover" />
-                </div>
-                <h1 class="brand-script text-3xl text-amber-200 leading-none">OM Amritmool</h1>
-                <p class="text-[11px] font-bold text-emerald-100 mt-1">Shuddh Bhojan • Kisan, Customer, Delivery &amp; Admin Portal</p>
-
-                <!-- Step Progress Pill -->
-                <div class="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-black">
-                    <span id="stepPill1" class="px-2.5 py-1 rounded-full bg-[#e0a836] text-[#1c160e]">1. User Chunein</span>
-                    <span class="text-white/50">→</span>
-                    <span id="stepPill2" class="px-2.5 py-1 rounded-full bg-black/35 text-white/75">2. ID &amp; Password</span>
-                    <span class="text-white/50">→</span>
-                    <span id="stepPill3" class="px-2.5 py-1 rounded-full bg-black/35 text-white/75">3. OTP Verify</span>
-                </div>
+    <!-- Self-Explanatory OTP Dispatch Banner (SMS / WhatsApp + 10-Min Timer + Auto-Fill) -->
+    <div id="otpDispatchBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md bg-[#111B21] text-white border-2 border-[#25D366] rounded-2xl p-3.5 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="otpBannerIcon" class="text-2xl bg-[#25D366]/20 p-2 rounded-xl">📲</span>
+          <div>
+            <div id="otpBannerMeta" class="text-[11px] font-extrabold text-[#25D366]">SMS/WhatsApp OTP डिस्पैच • 10 मिनट वैध</div>
+            <div class="text-xs sm:text-sm font-bold text-gray-100 mt-0.5">
+              सत्यापन OTP: <span id="otpBannerCode" class="text-amber-300 font-mono text-base tracking-wider">000000</span>
             </div>
-
-            <!-- STEP 1: CHOOSE USER TYPE -->
-            <div id="gateStep1" class="p-5 space-y-4">
-                <div class="text-center">
-                    <h2 class="text-base font-black text-[#231d16]">Aap Kaun Se User Hain? Chunein</h2>
-                    <p class="text-xs text-stone-600 font-semibold mt-0.5">Aage badhne ke liye apni category par click karein</p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="selectUserRole('farmer')" class="textured-earth-card text-white p-4 rounded-2xl text-left hover:scale-[1.02] transition border-2 border-amber-300/30">
-                        <div class="text-2xl mb-1">🌾</div>
-                        <div class="text-sm font-black">Farmer (Kisan)</div>
-                        <div class="text-[10px] text-amber-200 font-bold mt-0.5">ID Code: F + State + Name + Mobile</div>
-                    </button>
-
-                    <button onclick="selectUserRole('customer')" class="textured-green-card text-white p-4 rounded-2xl text-left hover:scale-[1.02] transition border-2 border-emerald-300/30">
-                        <div class="text-2xl mb-1">🧺</div>
-                        <div class="text-sm font-black">Customer (Grahak)</div>
-                        <div class="text-[10px] text-emerald-200 font-bold mt-0.5">ID Code: C + State + Name + Mobile</div>
-                    </button>
-
-                    <button onclick="selectUserRole('delivery')" class="textured-ochre-card text-white p-4 rounded-2xl text-left hover:scale-[1.02] transition border-2 border-amber-200/40">
-                        <div class="text-2xl mb-1">🚚</div>
-                        <div class="text-sm font-black">Delivery Person</div>
-                        <div class="text-[10px] text-amber-100 font-bold mt-0.5">ID Code: D + State + Name + Mobile</div>
-                    </button>
-
-                    <button onclick="selectUserRole('admin')" class="bg-[#231b12] text-amber-200 p-4 rounded-2xl text-left hover:scale-[1.02] transition border-2 border-[#e0a836] shadow-lg">
-                        <div class="text-2xl mb-1">🛡️</div>
-                        <div class="text-sm font-black text-white">Admin / App Team</div>
-                        <div class="text-[10px] text-amber-300 font-bold mt-0.5">ID Code: T + State + Name + Mobile</div>
-                    </button>
-                </div>
-
-                <div class="bg-amber-100/80 border border-amber-400/50 rounded-2xl p-3 text-[11px] text-stone-800 space-y-1">
-                    <div class="font-black text-[#5b3a20]">📌 Smart ID Format &amp; Password Suraksha:</div>
-                    <p class="font-semibold leading-relaxed">
-                        <span class="font-black text-emerald-800">[Role: F/C/D/T]</span> +
-                        <span class="font-black text-amber-800">[State 2 Letter: MA]</span> +
-                        <span class="font-black text-blue-800">[Name 4 Letter]</span> +
-                        <span class="font-black text-stone-900">[10 Digit Mobile]</span>
-                    </p>
-                    <p class="text-[10px] text-stone-600 font-semibold">🔒 Password sirf Admin dekh sakta hai; har user apni profile khud edit (addit) kar sakta hai.</p>
-                </div>
-            </div>
-
-            <!-- STEP 2: ID & PASSWORD MATCH + NEW USER GENERATOR -->
-            <div id="gateStep2" class="hidden p-5 space-y-3.5">
-                <div class="flex items-center justify-between">
-                    <button onclick="backToRoleSelection()" class="text-xs font-extrabold text-[#5b3a20] hover:underline">← User Badlein</button>
-                    <span id="selectedRoleBadge" class="px-3 py-1 rounded-full text-xs font-black bg-[#245724] text-white">Role: Farmer (F)</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-1.5 bg-stone-200/90 p-1 rounded-xl">
-                    <button id="subTabLoginBtn" onclick="switchAuthSubTab('login')" class="py-1.5 rounded-lg text-xs font-black bg-[#231b12] text-amber-200 shadow">
-                        🔐 ID &amp; Password Login
-                    </button>
-                    <button id="subTabRegisterBtn" onclick="switchAuthSubTab('register')" class="py-1.5 rounded-lg text-xs font-bold text-stone-700">
-                        ✨ Nayi ID Banayein
-                    </button>
-                </div>
-
-                <!-- LOGIN FORM -->
-                <div id="authLoginForm" class="space-y-3">
-                    <div>
-                        <label class="block text-[11px] font-black text-stone-700 mb-1">Aapki Smart User ID</label>
-                        <input id="loginUserIdInput" type="text" placeholder="Jaise: FMADEVR9826012345" class="w-full px-3 py-2.5 rounded-xl border-2 border-stone-300 focus:border-[#245724] bg-white text-sm font-black uppercase tracking-wide outline-none" />
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-black text-stone-700 mb-1">Password</label>
-                        <input id="loginPasswordInput" type="password" placeholder="Apna password dalein" class="w-full px-3 py-2.5 rounded-xl border-2 border-stone-300 focus:border-[#245724] bg-white text-sm font-bold outline-none" />
-                    </div>
-
-                    <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                        <div class="text-[10.5px] text-emerald-950">
-                            <span class="font-black">Demo ID:</span>
-                            <span id="demoCredentialHint" class="font-mono font-bold">FMADEVR9826012345</span>
-                        </div>
-                        <button type="button" onclick="fillDemoForCurrentRole()" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-black">
-                            Auto-Fill
-                        </button>
-                    </div>
-
-                    <p id="loginErrorMsg" class="hidden text-xs font-black text-red-700 bg-red-100 border border-red-300 p-2 rounded-xl"></p>
-
-                    <button onclick="verifyIdPasswordAndSendOtp()" class="w-full py-3 rounded-xl bg-[#245724] hover:bg-[#1b431b] text-white font-black text-sm shadow-lg transition">
-                        ID &amp; Password Match Karein → OTP Bhejein
-                    </button>
-                </div>
-
-                <!-- REGISTER / SMART ID GENERATOR FORM -->
-                <div id="authRegisterForm" class="hidden space-y-2.5">
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="block text-[10px] font-black text-stone-700 mb-0.5">State Chunein (2 Letter)</label>
-                            <select id="regStateSelect" onchange="updateLiveIdPreview()" class="w-full px-2.5 py-2 rounded-xl border-2 border-stone-300 bg-white text-xs font-black">
-                                <option value="MA" selected>Madhya Pradesh (MA)</option>
-                                <option value="RJ">Rajasthan (RJ)</option>
-                                <option value="UP">Uttar Pradesh (UP)</option>
-                                <option value="MH">Maharashtra (MH)</option>
-                                <option value="GJ">Gujarat (GJ)</option>
-                                <option value="CG">Chhattisgarh (CG)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-black text-stone-700 mb-0.5">Poora Naam (First 4 Letter)</label>
-                            <input id="regNameInput" oninput="updateLiveIdPreview()" type="text" placeholder="Devraj" class="w-full px-2.5 py-2 rounded-xl border-2 border-stone-300 bg-white text-xs font-bold" />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="block text-[10px] font-black text-stone-700 mb-0.5">10-Digit Mobile Number</label>
-                            <input id="regMobileInput" oninput="updateLiveIdPreview()" type="tel" maxlength="10" placeholder="9826012345" class="w-full px-2.5 py-2 rounded-xl border-2 border-stone-300 bg-white text-xs font-black" />
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-black text-stone-700 mb-0.5">Naya Password Banayein</label>
-                            <input id="regPasswordInput" type="password" placeholder="Pass@123" class="w-full px-2.5 py-2 rounded-xl border-2 border-stone-300 bg-white text-xs font-bold" />
-                        </div>
-                    </div>
-
-                    <div class="bg-[#231b12] text-amber-200 p-3 rounded-xl border border-amber-400/50 text-center">
-                        <div class="text-[10px] uppercase tracking-wider text-amber-100/75 font-bold">Auto-Generated Smart User ID</div>
-                        <div id="liveGeneratedIdPreview" class="text-base font-mono font-black text-amber-300 tracking-wider mt-0.5">FMANAMEXXXXXXXXXX</div>
-                        <div class="text-[9.5px] text-emerald-300 mt-0.5 font-semibold">[Role] + [State 2] + [Name 4] + [Mobile]</div>
-                    </div>
-
-                    <p id="regErrorMsg" class="hidden text-xs font-black text-red-700 bg-red-100 border border-red-300 p-2 rounded-xl"></p>
-
-                    <button onclick="registerNewSmartUser()" class="w-full py-2.5 rounded-xl bg-[#b5651d] hover:bg-[#995214] text-white font-black text-xs shadow-lg">
-                        ✅ ID Register Karein &amp; OTP Bhejein
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 3: OTP VERIFICATION -->
-            <div id="gateStep3" class="hidden p-5 space-y-4">
-                <div class="bg-emerald-900 text-white p-3.5 rounded-2xl border border-emerald-400/40 space-y-1">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-black uppercase bg-emerald-500 text-stone-950 px-2 py-0.5 rounded-full">✓ ID &amp; Password Matched</span>
-                        <span id="otpRoleTag" class="text-xs font-black text-amber-300">Farmer</span>
-                    </div>
-                    <div id="otpUserNameDisplay" class="text-sm font-black">Devraj Singh</div>
-                    <div id="otpUserIdDisplay" class="text-xs font-mono text-amber-200">ID: FMADEVR9826012345</div>
-                    <div id="otpMobileDisplay" class="text-[11px] text-emerald-200">Mobile: +91 9826012345 par 6-digit OTP bheja gaya hai</div>
-                </div>
-
-                <div class="bg-amber-100 border-2 border-dashed border-amber-500 rounded-2xl p-3 text-center">
-                    <div class="text-[10px] font-black text-amber-900 uppercase">📩 Registered Mobile SMS OTP</div>
-                    <div id="generatedOtpDisplay" class="text-2xl font-mono font-black tracking-[0.25em] text-[#1b5227] my-1">482910</div>
-                    <button type="button" onclick="autoFillOtp()" class="text-[11px] font-black text-amber-900 underline">
-                        OTP Auto-Fill Karein
-                    </button>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-black text-stone-800 mb-1">6-Digit OTP Dalein</label>
-                    <input id="otpInputBox" type="tel" maxlength="6" placeholder="• • • • • •" class="w-full text-center tracking-[0.35em] px-3 py-3 rounded-xl border-2 border-stone-400 focus:border-[#245724] bg-white text-lg font-mono font-black outline-none" />
-                </div>
-
-                <p id="otpErrorMsg" class="hidden text-xs font-black text-red-700 bg-red-100 border border-red-300 p-2 rounded-xl"></p>
-
-                <div class="flex gap-2">
-                    <button onclick="backToStep2()" class="px-3.5 py-3 rounded-xl bg-stone-300 hover:bg-stone-400 text-stone-900 font-black text-xs">
-                        ← Peeche
-                    </button>
-                    <button onclick="verifyOtpAndOpenManualDashboard()" class="flex-1 py-3 rounded-xl bg-[#245724] hover:bg-[#193f19] text-white font-black text-sm shadow-lg">
-                        🔓 OTP Satyapit Karein &amp; Dashboard Kholein
-                    </button>
-                </div>
-            </div>
+            <div id="otpBannerTimer" class="text-[11px] text-amber-200 font-mono mt-0.5">शेष समय: 10:00</div>
+          </div>
         </div>
+        <button type="button" onclick="dismissOtpBanner()" class="text-gray-400 hover:text-white text-sm font-bold px-1">✕</button>
+      </div>
+      <div class="mt-2.5 flex justify-end gap-2">
+        <button type="button" onclick="autoFillOtp()" class="rural-btn bg-[#25D366] hover:bg-[#1EBE5D] text-black font-extrabold text-xs px-3.5 py-1.5 rounded-xl shadow">
+          ⚡ Auto-Fill OTP
+        </button>
+      </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- AUTHENTICATE
+    <!-- Admin Mirror Session Bar -->
+    <div id="adminMirrorBar" class="hidden bg-amber-400 text-[#3E2411] px-3 py-2 text-xs font-extrabold flex items-center justify-between gap-2 border-b-2 border-[#5C3A21]">
+      <span id="adminMirrorLabel">एडमिन लाइव व्यू</span>
+      <button type="button" onclick="exitAdminMirror()" class="bg-[#5C3A21] text-amber-100 px-2.5 py-1 rounded-lg text-[11px] font-bold">
+        🛡️ एडमिन पैनल पर लौटें
+      </button>
+    </div>
+
+    <!-- Global Top App Header -->
+    <header id="topBar" class="sticky top-0 z-40 rustic-green-header text-white px-2.5 sm:px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <button type="button" onclick="onAppIconClicked()" title="ऐप सेटिंग्स / App Settings" class="rural-btn flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-amber-300/70 rounded-2xl px-2 sm:px-2.5 py-1.5 text-left shrink-0">
+          <span id="headerAppIconHolder" class="text-2xl leading-none drop-shadow flex items-center justify-center">🌾</span>
+          <div class="leading-tight">
+            <span id="headerAppBrand" class="font-logo font-bold text-base sm:text-xl text-amber-100 block">Amritmool</span>
+            <span id="headerAppSub" class="text-[10px] text-amber-200 block font-medium">⚙️ सेटिंग्स</span>
+          </div>
+        </button>
+
+        <button id="globalBackBtn" type="button" onclick="handleBackAction()" class="hidden rural-btn bg-amber-100 hover:bg-white text-[#5C3A21] font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-xl shadow border border-amber-400 flex items-center gap-1 shrink-0">
+          <span>←</span>
+          <span>पीछे</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="readScreenAloud()" title="बोलकर सुनें" class="rural-btn bg-white/20 hover:bg-white/30 text-white p-2 sm:p-2.5 rounded-xl border border-white/30 text-base sm:text-lg">
+          🔊
+        </button>
+        <button type="button" onclick="openEmergencyModal()" aria-label="Emergency SOS 100" class="rural-btn sos-pulse bg-red-600 hover:bg-red-700 text-white font-extrabold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl border-2 border-amber-200 flex items-center gap-1.5 shadow-xl">
+          <span class="text-xl sm:text-2xl leading-none">🆘</span>
+          <span class="leading-tight text-left">
+            <span class="block text-[10px] sm:text-xs tracking-wide text-amber-200">EMERGENCY</span>
+            <span class="block text-sm sm:text-base">SOS • 100</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="mainViewport" class="flex-1 overflow-y-auto pb-28"></main>
+
+    <!-- Footer Bar -->
+    <footer class="mt-auto bg-gradient-to-r from-[#2E7D32] via-[#3F9243] to-[#2E7D32] text-amber-50 text-center py-2.5 px-3 text-xs border-t-2 border-[#C89B4B] flex items-center justify-between gap-2">
+      <span class="font-bold">🌿 ओम् अमृतमूल डिजिटल मंडी</span>
+      <button type="button" onclick="openEmergencyModal()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-3 py-1 rounded-xl border border-amber-200 text-xs shadow">
+        🆘 SOS 100 | 6262593277
+      </button>
+    </footer>
+
+    <!-- Emergency SOS Modal -->
+    <div id="sosModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-[#FFFDF8] border-4 border-red-600 rounded-3xl max-w-md w-full p-4 sm:p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b-2 border-red-200 pb-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-4xl">🆘</span>
+            <div>
+              <h3 class="text-xl font-extrabold text-red-700">आपातकालीन सहायता (Emergency SOS)</h3>
+              <p class="text-xs text-gray-700 font-semibold">तत्काल कॉल करें या एडमिन अलार्म व SMS (6262593277) भेजें</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeDialog('sosModal')" class="bg-gray-200 hover:bg-gray-300 w-10 h-10 rounded-full font-extrabold text-lg">✕</button>
+        </div>
+
+        <div class="space-y-3">
+          <a href="tel:100" onclick="triggerEmergencyDispatch('पुलिस हेल्पलाइन 100 पर आपातकालीन कॉल किया गया')" class="rural-btn block w-full bg-red-600 hover:bg-red-700 text-white p-4 rounded-2xl shadow-xl border-2 border-amber-200">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-3xl bg-white/20 p-2.5 rounded-2xl">🚓</span>
+                <div>
+                  <div class="text-lg font-extrabold">पुलिस हेल्पलाइन: डायल 100</div>
+                  <div class="text-xs text-red-100">तत्काल पुलिस व सुरक्षा सहायता</div>
+                </div>
+              </div>
+              <span class="bg-white text-red-700 font-extrabold px-3.5 py-2 rounded-xl text-sm">कॉल 100</span>
+            </div>
+          </a>
+
+          <a href="tel:6262593277" onclick="triggerEmergencyDispatch('आपातकालीन हेल्पलाइन 6262593277 पर कॉल किया गया')" class="rural-btn block w-full bg-[#5C3A21] hover:bg-[#492D19] text-white p-4 rounded-2xl shadow-xl border-2 border-amber-400">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-3xl bg-amber-500/30 p-2.5 rounded-2xl">📞</span>
+                <div>
+                  <div class="text-lg font-extrabold text-amber-200">अमृतमूल हेल्पलाइन: 6262593277</div>
+                  <div class="text-xs text-amber-100">24x7 मंडी, किसान, ग्राहक व डिलीवरी सुरक्षा</div>
+                </div>
+              </div>
+              <span class="bg-amber-400 text-[#3E2411] font-extrabold px-3.5 py-2 rounded-xl text-sm">कॉल करें</span>
+            </div>
+          </a>
+
+          <div class="bg-red-50 border-2 border-red-500 rounded-2xl p-3.5 space-y-2.5">
+            <div class="text-sm font-extrabold text-red-800">🚨 एडमिन को लाल अलार्म, लाइव लोकेशन व SMS (6262593277) भेजें:</div>
+            <p class="text-xs text-gray-700">आपका <b>नाम, ID, पता, पूरा इतिहास, कारण और लाइव GPS लोकेशन</b> तुरंत एडमिन डैशबोर्ड पर लाल अलार्म के साथ दिखेगा।</p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setSosReason('वाहन खराब / मार्ग में समस्या')" class="bg-white border border-red-400 text-red-900 text-xs font-bold px-2.5 py-1.5 rounded-full hover:bg-red-100">वाहन खराब / मार्ग में समस्या</button>
+              <button type="button" onclick="setSosReason('भुगतान या मंडी विवाद')" class="bg-white border border-red-400 text-red-900 text-xs font-bold px-2.5 py-1.5 rounded-full hover:bg-red-100">भुगतान या मंडी विवाद</button>
+              <button type="button" onclick="setSosReason('संभावित साइबर फ्रॉड / सुरक्षा खतरा')" class="bg-white border border-red-400 text-red-900 text-xs font-bold px-2.5 py-1.5 rounded-full hover:bg-red-100">संभावित साइबर फ्रॉड / सुरक्षा खतरा</button>
+            </div>
+
+            <textarea id="sosReasonBox" rows="2" placeholder="आपातकाल का कारण लिखें..." class="w-full p-2.5 rounded-xl border-2 border-red-300 bg-white text-xs sm:text-sm font-semibold"></textarea>
+
+            <button type="button" onclick="submitSosAlertFromBox()" class="rural-btn sos-pulse w-full bg-red-700 hover:bg-red-800 text-white font-extrabold py-4 rounded-2xl shadow-xl text-sm sm:text-base flex items-center justify-center gap-2 border-2 border-amber-200">
+              <span class="text-xl">🔔</span>
+              <span>तुरंत इमरजेंसी SOS अलार्म व SMS भेजें</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+      <div class="parchment-bg border-4 border-[#5C3A21] rounded-3xl max-w-md w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b-2 border-[#D4B895] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span id="settingsIconBadge" class="text-3xl">🌾</span>
+            <div>
+              <h3 class="text-lg font-extrabold text-[#5C3A21]">ऐप सेटिंग्स (Settings)</h3>
+              <p id="settingsSubInfo" class="text-xs text-[#7B4E2D] font-semibold">खाता व प्रोफ़ाइल प्रबंधन</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeDialog('settingsModal')" class="bg-[#E5D7C3] hover:bg-[#D5C2A7] text-[#5C3A21] w-9 h-9 rounded-full font-bold">✕</button>
+        </div>
+        <div id="settingsModalBody" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- Live Camera Modal (Camera-Only Capture with Rotate Button) -->
+    <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+      <div class="bg-[#FFFDF8] border-4 border-[#2E7D32] rounded-3xl max-w-md w-full p-5 shadow-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 id="cameraTitle" class="text-lg font-extrabold text-[#2E7D32]">📸 लाइव कैमरा फोटो</h3>
+            <p id="cameraSub" class="text-xs text-gray-600">केवल ऐप के लाइव कैमरे से फोटो मान्य है (गैलरी अनुमति नहीं)</p>
+          </div>
+          <button type="button" onclick="closeCameraDialog()" class="bg-gray-200 hover:bg-gray-300 w-9 h-9 rounded-full font-bold">✕</button>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden bg-stone-900 border-2 border-[#5C3A21] aspect-[4/3] flex items-center justify-center">
+          <video id="cameraStreamVideo" autoplay playsinline muted class="w-full h-full object-cover transition-transform duration-200"></video>
+          <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
+          <div id="cameraFallbackPane" class="hidden absolute inset-0 flex flex-col items-center justify-center text-white bg-gradient-to-b from-stone-800 to-stone-950 p-4 text-center">
+            <div id="cameraFallbackBadge" class="w-24 h-24 rounded-full border-4 border-dashed border-amber-400 flex items-center justify-center text-5xl mb-2 bg-stone-800 transition-transform duration-200">
+              📷
+            </div>
+            <p class="text-sm font-bold text-amber-300">लाइव कैमरा लेंस सक्रिय</p>
+            <p id="cameraRotationStatus" class="text-[11px] text-amber-200 font-mono mt-1">Angle: 0° • Lens: Back</p>
+            <p class="text-[11px] text-stone-300 mt-1">नीचे बटन दबाकर अभी लाइव फोटो खींचें।</p>
+          </div>
+          <div class="absolute bottom-2 left-2 bg-black/75 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-lg">
+            🔴 LIVE CAMERA ONLY
+          </div>
+          <button type="button" onclick="rotateLiveCamera()" class="rural-btn absolute top-2 right-2 bg-amber-400 hover:bg-amber-300 text-[#3E2411] text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl shadow-lg border border-[#5C3A21] flex items-center gap-1">
+            <span>🔄</span>
+            <span>कैमरा रोटेट</span>
+          </button>
+        </div>
+
+        <div class="mt-3 grid grid-cols-3 gap-2">
+          <button type="button" onclick="closeCameraDialog()" class="rural-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 rounded-2xl text-xs">
+            रद्द करें
+          </button>
+          <button type="button" onclick="rotateLiveCamera()" class="rural-btn bg-amber-100 hover:bg-amber-200 text-[#5C3A21] border-2 border-[#C86D1F] font-extrabold py-3 rounded-2xl text-xs flex items-center justify-center gap-1">
+            <span>🔄</span>
+            <span>कैमरा रोटेट</span>
+          </button>
+          <button type="button" onclick="captureCameraFrame()" class="rural-btn bg-[#2E7D32] hover:bg-[#236327] text-white font-extrabold py-3 rounded-2xl shadow-lg text-xs flex items-center justify-center gap-1.5">
+            <span>📸</span>
+            <span>फोटो खींचें</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action / Detail Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+      <div class="parchment-bg border-4 border-[#5C3A21] rounded-3xl max-w-lg w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b-2 border-[#D4B895] pb-3 mb-4">
+          <h3 id="detailModalTitle" class="text-lg font-extrabold text-[#5C3A21]">विवरण</h3>
+          <button type="button" onclick="closeDialog('detailModal')" class="bg-[#E5D7C3] hover:bg-[#D5C2A7] text-[#5C3A21] w-9 h-9 rounded-full font-bold">✕</button>
+        </div>
+        <div id="detailModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Dedicated Admin "Jyon Ka Tyon" Live Mirrored User Dashboard Modal -->
+    <div id="jyonKaTyOnModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-4">
+      <div class="parchment-bg border-4 border-[#2E7D32] rounded-3xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 border-b-2 border-[#C89B4B] pb-3 mb-3">
+          <div>
+            <span class="bg-[#2E7D32] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">👁️ JYON KA TYON LIVE MIRROR</span>
+            <h3 id
